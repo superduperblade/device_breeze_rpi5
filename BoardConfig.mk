@@ -23,6 +23,9 @@ TARGET_NO_BOOTLOADER := true
 TARGET_SCREEN_DENSITY := 240
 
 # Kernel
+# The Pi 5 build uses a prebuilt Image and mkbootimg.mk creates a FAT boot image directly.
+# Skip LineageOS's kernel override rules, which otherwise require kernel source/defconfig.
+TARGET_NO_KERNEL_OVERRIDE := true
 BOARD_CUSTOM_BOOTIMG := true
 BOARD_CUSTOM_BOOTIMG_MK := $(DEVICE_PATH)/mkbootimg.mk
 BOARD_KERNEL_CMDLINE := console=ttyAMA10,115200 androidboot.hardware=rpi5 androidboot.verifiedbootstate=orange
