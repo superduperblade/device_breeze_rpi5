@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Privileged permissions granted to the Breeze OS launcher (system/priv-app). -->
+<!-- Privileged permissions granted to the Breeze OS launcher (system/priv-app).
+     Pure signature permissions (NETWORK_SETTINGS, MANAGE_APP_OPS_MODES, INJECT_EVENTS)
+     are granted by the platform-signed certificate instead of this whitelist. -->
 <permissions>
     <privapp-permissions package="org.breeze.launcher">
         <permission name="android.permission.INSTALL_PACKAGES" />
         <permission name="android.permission.WRITE_SECURE_SETTINGS" />
         <permission name="android.permission.SET_TIME_ZONE" />
-        <permission name="android.permission.NETWORK_SETTINGS" />
-        <permission name="android.permission.MANAGE_APP_OPS_MODES" />
         <permission name="android.permission.BLUETOOTH_PRIVILEGED" />
     </privapp-permissions>
 </permissions>
