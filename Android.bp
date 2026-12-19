@@ -49,7 +49,8 @@ android_app_import {
 }
 
 // MindTheGapps minimal APKs (staged + sha256-verified by breeze/fetch_prebuilts.sh;
-// SetupWraithPrebuilt is intentionally excluded).android_app_import {
+// SetupWraithPrebuilt is intentionally excluded).
+android_app_import {
     name: "GappsGoogleCalendarSyncAdapter",
     apk: "breeze/gapps-prebuilt/product/app/GoogleCalendarSyncAdapter/GoogleCalendarSyncAdapter.apk",
     certificate: "PRESIGNED",
