@@ -38,10 +38,6 @@ android_app_import {
     name: "Wholphin",
     apk: "breeze/prebuilt/Wholphin.apk",
     presigned: true,
-    optional_uses_libs: [
-        "androidx.window.extensions",
-        "androidx.window.sidecar",
-    ],
     privileged: false,
 }
 
@@ -49,10 +45,6 @@ android_app_import {
     name: "Jellyfin",
     apk: "breeze/prebuilt/Jellyfin.apk",
     presigned: true,
-    optional_uses_libs: [
-        "androidx.window.extensions",
-        "androidx.window.sidecar",
-    ],
     privileged: false,
 }
 
@@ -68,29 +60,18 @@ android_app_import {
     name: "GappsGoogleTTS",
     apk: "breeze/gapps-prebuilt/product/app/GoogleTTS/GoogleTTS.apk",
     presigned: true,
-    optional_uses_libs: [
-        "androidx.window.extensions",
-        "androidx.window.sidecar",
-    ],
     product_specific: true,
 }
 android_app_import {
     name: "GappsTalkback",
     apk: "breeze/gapps-prebuilt/product/app/talkback/talkback.apk",
     presigned: true,
-    optional_uses_libs: [
-        "androidx.window.extensions",
-        "androidx.window.sidecar",
-    ],
     product_specific: true,
 }
 android_app_import {
     name: "GappsAndroidMediaShell",
     apk: "breeze/gapps-prebuilt/product/priv-app/AndroidMediaShell/AndroidMediaShell.apk",
     presigned: true,
-    optional_uses_libs: [
-        "com.android.libraries.tv.tvsystem",
-    ],
     privileged: true,
     product_specific: true,
 }
@@ -98,10 +79,6 @@ android_app_import {
     name: "GappsAtvRemoteService",
     apk: "breeze/gapps-prebuilt/product/priv-app/AtvRemoteService/AtvRemoteService.apk",
     presigned: true,
-    optional_uses_libs: [
-        "com.android.media.tv.remoteprovider",
-        "com.android.libraries.tv.tvsystem",
-    ],
     privileged: true,
     product_specific: true,
 }
@@ -109,9 +86,6 @@ android_app_import {
     name: "GappsBackdrop",
     apk: "breeze/gapps-prebuilt/product/priv-app/Backdrop/Backdrop.apk",
     presigned: true,
-    optional_uses_libs: [
-        "org.apache.http.legacy",
-    ],
     privileged: true,
     product_specific: true,
 }
@@ -126,14 +100,6 @@ android_app_import {
     name: "GappsKatniss",
     apk: "breeze/gapps-prebuilt/product/priv-app/Katniss/Katniss.apk",
     presigned: true,
-    optional_uses_libs: [
-        "org.apache.http.legacy",
-        "com.android.libraries.tv.tvsystem",
-        "com.android.extensions.appfunctions",
-        "android.ext.adservices",
-        "androidx.window.extensions",
-        "androidx.window.sidecar",
-    ],
     privileged: true,
     product_specific: true,
 }
@@ -141,15 +107,6 @@ android_app_import {
     name: "GappsGmsCore",
     apk: "breeze/gapps-prebuilt/product/priv-app/PrebuiltGmsCorePano/PrebuiltGmsCorePano.apk",
     presigned: true,
-    optional_uses_libs: [
-        "org.apache.http.legacy",
-        "android.ext.adservices",
-        "com.android.location.provider",
-        "samsung.uwb",
-        "wear-sdk",
-        "androidx.window.extensions",
-        "androidx.window.sidecar",
-    ],
     privileged: true,
     product_specific: true,
 }
@@ -157,12 +114,6 @@ android_app_import {
     name: "GappsTubesky",
     apk: "breeze/gapps-prebuilt/product/priv-app/Tubesky/Tubesky.apk",
     presigned: true,
-    optional_uses_libs: [
-        "org.apache.http.legacy",
-        "android.ext.adservices",
-        "androidx.window.extensions",
-        "androidx.window.sidecar",
-    ],
     privileged: true,
     product_specific: true,
 }
@@ -175,9 +126,6 @@ android_app_import {
     name: "GappsGoogleFeedback",
     apk: "breeze/gapps-prebuilt/system_ext/priv-app/GoogleFeedback/GoogleFeedback.apk",
     presigned: true,
-    optional_uses_libs: [
-        "org.apache.http.legacy",
-    ],
     privileged: true,
     system_ext_specific: true,
 }
@@ -185,11 +133,6 @@ android_app_import {
     name: "GappsGoogleServicesFramework",
     apk: "breeze/gapps-prebuilt/system_ext/priv-app/GoogleServicesFramework/GoogleServicesFramework.apk",
     presigned: true,
-    optional_uses_libs: [
-        "org.apache.http.legacy",
-        "androidx.window.extensions",
-        "androidx.window.sidecar",
-    ],
     privileged: true,
     system_ext_specific: true,
 }

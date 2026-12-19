@@ -97,6 +97,12 @@ ifneq ($(wildcard breeze-keys/releasekey.x509.pem),)
 PRODUCT_DEFAULT_DEV_CERTIFICATE := breeze-keys/releasekey
 endif
 
+# Prebuilt GApps/Wholphin/Jellyfin APKs declare optional <uses-library> tags
+# (androidx.window.*, android.ext.adservices, tvsystem, etc.) that are not all
+# visible/available as Soong modules in this device tree. Relax the uses-library
+# dexopt check for this product; the APKs keep their upstream manifest tags.
+PRODUCT_BROKEN_VERIFY_USES_LIBRARIES := true
+
 # Device identifier. This must come after all inclusions.
 PRODUCT_DEVICE := rpi5
 PRODUCT_NAME := lineage_rpi5_tv
