@@ -26,8 +26,28 @@ PRODUCT_PACKAGES += \
 
 # Google Play (MindTheGapps 16.0.0 arm64 ATV minimal; SetupWraithPrebuilt stripped so the
 # Breeze launcher/setup wizard owns first boot). Staged by breeze/fetch_prebuilts.sh.
+PRODUCT_PACKAGES += \
+    BreezeAtvGappsOverlay \
+    GappsGoogleCalendarSyncAdapter \
+    GappsGoogleTTS \
+    GappsTalkback \
+    GappsAndroidMediaShell \
+    GappsAtvRemoteService \
+    GappsBackdrop \
+    GappsDfuService \
+    GappsKatniss \
+    GappsGmsCore \
+    GappsTubesky \
+    GappsGoogleExtShared \
+    GappsGoogleFeedback \
+    GappsGoogleServicesFramework \
+    GappsPhantom
+
+# Only XML/rc config files are copied; APKs are installed through android_app_import
+# modules in Android.bp (PRODUCT_COPY_FILES rejects prebuilt APKs).
 PRODUCT_COPY_FILES += \
-    $(call find-copy-subdir-files,*,device/brcm/rpi5/breeze/gapps-prebuilt,system)
+    $(call find-copy-subdir-files,*.xml,device/brcm/rpi5/breeze/gapps-prebuilt,system) \
+    $(call find-copy-subdir-files,*.rc,device/brcm/rpi5/breeze/gapps-prebuilt,system)
 
 # Breeze OS launcher (privileged prebuilt) + first-boot setup wizard.
 # The Breeze launcher owns HOME and sets the provisioning bits on setup finish/skip;

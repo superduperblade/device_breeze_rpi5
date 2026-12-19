@@ -47,3 +47,91 @@ android_app_import {
     certificate: "PRESIGNED",
     privileged: false,
 }
+
+// MindTheGapps minimal APKs (staged + sha256-verified by breeze/fetch_prebuilts.sh;
+// SetupWraithPrebuilt is intentionally excluded).android_app_import {
+    name: "GappsGoogleCalendarSyncAdapter",
+    apk: "breeze/gapps-prebuilt/product/app/GoogleCalendarSyncAdapter/GoogleCalendarSyncAdapter.apk",
+    certificate: "PRESIGNED",
+    product_specific: true,
+}
+android_app_import {
+    name: "GappsGoogleTTS",
+    apk: "breeze/gapps-prebuilt/product/app/GoogleTTS/GoogleTTS.apk",
+    certificate: "PRESIGNED",
+    product_specific: true,
+}
+android_app_import {
+    name: "GappsTalkback",
+    apk: "breeze/gapps-prebuilt/product/app/talkback/talkback.apk",
+    certificate: "PRESIGNED",
+    product_specific: true,
+}
+android_app_import {
+    name: "GappsAndroidMediaShell",
+    apk: "breeze/gapps-prebuilt/product/priv-app/AndroidMediaShell/AndroidMediaShell.apk",
+    certificate: "PRESIGNED",
+    privileged: true,
+    product_specific: true,
+}
+android_app_import {
+    name: "GappsAtvRemoteService",
+    apk: "breeze/gapps-prebuilt/product/priv-app/AtvRemoteService/AtvRemoteService.apk",
+    certificate: "PRESIGNED",
+    privileged: true,
+    product_specific: true,
+}
+android_app_import {
+    name: "GappsBackdrop",
+    apk: "breeze/gapps-prebuilt/product/priv-app/Backdrop/Backdrop.apk",
+    certificate: "PRESIGNED",
+    privileged: true,
+    product_specific: true,
+}
+android_app_import {
+    name: "GappsDfuService",
+    apk: "breeze/gapps-prebuilt/product/priv-app/DfuService/DfuService.apk",
+    certificate: "PRESIGNED",
+    privileged: true,
+    product_specific: true,
+}
+android_app_import {
+    name: "GappsKatniss",
+    apk: "breeze/gapps-prebuilt/product/priv-app/Katniss/Katniss.apk",
+    certificate: "PRESIGNED",
+    privileged: true,
+    product_specific: true,
+}
+android_app_import {
+    name: "GappsGmsCore",
+    apk: "breeze/gapps-prebuilt/product/priv-app/PrebuiltGmsCorePano/PrebuiltGmsCorePano.apk",
+    certificate: "PRESIGNED",
+    privileged: true,
+    product_specific: true,
+}
+android_app_import {
+    name: "GappsTubesky",
+    apk: "breeze/gapps-prebuilt/product/priv-app/Tubesky/Tubesky.apk",
+    certificate: "PRESIGNED",
+    privileged: true,
+    product_specific: true,
+}
+android_app_import {
+    name: "GappsGoogleExtShared",
+    apk: "breeze/gapps-prebuilt/app/GoogleExtShared/GoogleExtShared.apk",
+    certificate: "PRESIGNED",
+}
+android_app_import {
+    name: "GappsGoogleFeedback",
+    apk: "breeze/gapps-prebuilt/system_ext/priv-app/GoogleFeedback/GoogleFeedback.apk",
+    certificate: "PRESIGNED",
+    privileged: true,
+    system_ext_specific: true,
+}
+android_app_import {
+    name: "GappsGoogleServicesFramework",
+    apk: "breeze/gapps-prebuilt/system_ext/priv-app/GoogleServicesFramework/GoogleServicesFramework.apk",
+    certificate: "PRESIGNED",
+    privileged: true,
+    system_ext_specific: true,
+}
