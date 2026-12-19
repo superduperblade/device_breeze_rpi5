@@ -30,3 +30,20 @@ prebuilt_etc {
     filename_from_src: true,
     sub_dir: "default-permissions",
 }
+
+// Preinstalled media apps from their official GitHub Releases (staged and sha256-verified
+// by breeze/fetch_prebuilts.sh; APKs are gitignored). PRESIGNED keeps upstream signatures so
+// the launcher's OTA auto-updater can update them in place.
+android_app_import {
+    name: "Wholphin",
+    apk: "breeze/prebuilt/Wholphin.apk",
+    certificate: "PRESIGNED",
+    privileged: false,
+}
+
+android_app_import {
+    name: "Jellyfin",
+    apk: "breeze/prebuilt/Jellyfin.apk",
+    certificate: "PRESIGNED",
+    privileged: false,
+}

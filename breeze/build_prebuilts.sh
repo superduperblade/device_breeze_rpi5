@@ -9,6 +9,11 @@ elif [ -d "$SCRIPT_DIR/../../../../packages/apps/BreezeLauncher/app" ]; then
 else
   LAUNCHER_DIR="/mnt/aosp/breeze/breeze-launcher"
 fi
+# Make sure third-party prebuilts (Wholphin, Jellyfin, MindTheGapps minimal) are staged.
+if [ ! -f "$SCRIPT_DIR/prebuilt/Wholphin.apk" ] || [ ! -f "$SCRIPT_DIR/prebuilt/Jellyfin.apk" ] || [ ! -d "$SCRIPT_DIR/gapps-prebuilt/product" ]; then
+  "$SCRIPT_DIR/fetch_prebuilts.sh"
+fi
+
 export ANDROID_HOME="${ANDROID_HOME:-/mnt/aosp/android-sdk}"
 export JAVA_HOME="${JAVA_HOME:-/usr/lib/jvm/java-21-openjdk-amd64}"
 cd "$LAUNCHER_DIR"

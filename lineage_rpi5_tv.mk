@@ -19,6 +19,16 @@ PRODUCT_CHARACTERISTICS := tv
 
 $(call enforce-product-packages-exist,com.android.ranging)
 
+# Preinstalled media apps (official GitHub Releases APKs; staged by breeze/fetch_prebuilts.sh)
+PRODUCT_PACKAGES += \
+    Wholphin \
+    Jellyfin
+
+# Google Play (MindTheGapps 16.0.0 arm64 ATV minimal; SetupWraithPrebuilt stripped so the
+# Breeze launcher/setup wizard owns first boot). Staged by breeze/fetch_prebuilts.sh.
+PRODUCT_COPY_FILES += \
+    $(call find-copy-subdir-files,*,device/brcm/rpi5/breeze/gapps-prebuilt,system)
+
 # Breeze OS launcher (privileged prebuilt) + first-boot setup wizard.
 # The Breeze launcher owns HOME and sets the provisioning bits on setup finish/skip;
 # upstream TvProvision and the sample leanback launcher are not shipped.
