@@ -93,7 +93,9 @@ PRODUCT_PROPERTY_OVERRIDES += \
 # Release signing (Phase 12): use Breeze release keys when present in the AOSP root
 # as the gitignored symlink breeze-keys -> /mnt/aosp/breeze-keys. See RELEASING.md.
 # Never commit the key files. Without the symlink (e.g. fresh dev VM) AOSP test keys are used.
-ifneq ($(wildcard breeze-keys/releasekey.x509.pem),)
+ifneq ($(wildcard vendor/lineage-priv/keys/releasekey.x509.pem),)
+PRODUCT_DEFAULT_DEV_CERTIFICATE := vendor/lineage-priv/keys/releasekey
+else ifneq ($(wildcard breeze-keys/releasekey.x509.pem),)
 PRODUCT_DEFAULT_DEV_CERTIFICATE := breeze-keys/releasekey
 endif
 
@@ -102,6 +104,9 @@ endif
 # visible/available as Soong modules in this device tree. Relax the uses-library
 # dexopt check for this product; the APKs keep their upstream manifest tags.
 PRODUCT_BROKEN_VERIFY_USES_LIBRARIES := true
+
+# SetupWraith is deliberately removed; drop its inert vendor overlays too.
+PRODUCT_PACKAGES := $(filter-out LineageGoogleSetupWraithOverlay LineageGoogleSetupWraithPairingOverlay,$(PRODUCT_PACKAGES))
 
 # Device identifier. This must come after all inclusions.
 PRODUCT_DEVICE := rpi5
