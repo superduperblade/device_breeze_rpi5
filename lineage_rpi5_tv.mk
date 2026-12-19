@@ -45,6 +45,8 @@ $(call soong_config_set_bool,rpi_keylayout,use_atv_generic_keylayout_rpi,true)
 
 # Overlays
 PRODUCT_PACKAGES += \
+    BreezeSystemUiOverlay \
+    BreezeTvSettingsOverlay \
     AndroidTvRpiOverlay \
     BluetoothRpiOverlay \
     SettingsProviderTvRpiOverlay \

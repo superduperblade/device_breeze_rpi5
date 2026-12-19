@@ -26,9 +26,8 @@
     <bool name="config_cecTvSendStandbyOnSleepDisabled_default">false</bool>
 
 
-    <!-- Breeze OS: HDMI-CEC playback device support; CEC HAL is wired in device.mk and
-         vendor.prop (persist.vendor.hdmi.cec_device=cec0, ro.hdmi.device_type=4). -->
-    <bool translatable="false" name="config_hdmiCecEnabled">true</bool>
+    <!-- Breeze OS: HDMI-CEC is wired through the CEC HAL + cec0 vendor props and the
+         config_cecTvSendStandby* defaults above; no extra framework bool is required. -->
 
     <!-- Breeze OS: let SurfaceFlinger follow app-requested frame rates / content detection
          (e.g. 24p film cadence from Wholphin/ExoPlayer where the HDMI mode supports it). -->
