@@ -54,6 +54,9 @@ TARGET_BOOTLOADER_BOARD_NAME := bcm2712
 # Properties
 TARGET_VENDOR_PROP += $(DEVICE_PATH)/vendor.prop
 
+# Boot animation (Breeze OS lightweight typographic animation)
+TARGET_BOOTANIMATION := device/breeze/bootanimation/bootanimation.zip
+
 # Recovery
 TARGET_NO_RECOVERY := true
 

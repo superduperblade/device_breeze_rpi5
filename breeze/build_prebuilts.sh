@@ -16,3 +16,10 @@ cd "$LAUNCHER_DIR"
 APK_SRC="${BREEZE_LAUNCHER_APK:-$LAUNCHER_DIR/app/build/outputs/apk/debug/app-debug.apk}"
 cp "$APK_SRC" "$SCRIPT_DIR/BreezeLauncher.apk"
 ls -lh "$SCRIPT_DIR/BreezeLauncher.apk"
+
+# Generate the Breeze boot animation when the bootanimation repo is present.
+BOOTANIM_DIR="$SCRIPT_DIR/../../../breeze/bootanimation"
+if [ -f "$BOOTANIM_DIR/generate_bootanimation.py" ] && [ ! -f "$BOOTANIM_DIR/bootanimation.zip" ]; then
+  echo "Generating Breeze boot animation in $BOOTANIM_DIR"
+  (cd "$BOOTANIM_DIR" && python3 generate_bootanimation.py)
+fi
