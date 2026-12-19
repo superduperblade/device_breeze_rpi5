@@ -40,8 +40,7 @@ PRODUCT_PACKAGES += \
     GappsTubesky \
     GappsGoogleExtShared \
     GappsGoogleFeedback \
-    GappsGoogleServicesFramework \
-    GappsPhantom
+    GappsGoogleServicesFramework
 
 # Only XML/rc config files are copied; APKs are installed through android_app_import
 # modules in Android.bp (PRODUCT_COPY_FILES rejects prebuilt APKs).
