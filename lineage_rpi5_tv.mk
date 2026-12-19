@@ -71,6 +71,13 @@ PRODUCT_PROPERTY_OVERRIDES += \
     ro.surface_flinger.refresh_rate_switching=true \
     pm.dexopt.first-boot=verify
 
+# Release signing (Phase 12): use Breeze release keys when present in the AOSP root
+# as the gitignored symlink breeze-keys -> /mnt/aosp/breeze-keys. See RELEASING.md.
+# Never commit the key files. Without the symlink (e.g. fresh dev VM) AOSP test keys are used.
+ifneq ($(wildcard breeze-keys/releasekey.x509.pem),)
+PRODUCT_DEFAULT_DEV_CERTIFICATE := breeze-keys/releasekey
+endif
+
 # Device identifier. This must come after all inclusions.
 PRODUCT_DEVICE := rpi5
 PRODUCT_NAME := lineage_rpi5_tv
