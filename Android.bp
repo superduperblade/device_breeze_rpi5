@@ -4,3 +4,29 @@
 
 soong_namespace {
 }
+
+// Breeze OS prebuilt launcher and permission configuration.
+android_app_import {
+    name: "BreezeLauncher",
+    apk: "breeze/BreezeLauncher.apk",
+    privileged: true,
+    certificate: "platform",
+    required: [
+        "breeze_privapp_permissions",
+        "breeze_default_permissions",
+    ],
+}
+
+prebuilt_etc {
+    name: "breeze_privapp_permissions",
+    src: "breeze/privapp-permissions-org.breeze.launcher.xml",
+    filename_from_src: true,
+    sub_dir: "permissions",
+}
+
+prebuilt_etc {
+    name: "breeze_default_permissions",
+    src: "breeze/default-permissions-org.breeze.launcher.xml",
+    filename_from_src: true,
+    sub_dir: "default-permissions",
+}

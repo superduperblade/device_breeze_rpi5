@@ -19,12 +19,18 @@ PRODUCT_CHARACTERISTICS := tv
 
 $(call enforce-product-packages-exist,com.android.ranging)
 
+# Breeze OS launcher (privileged prebuilt) + first-boot setup wizard.
+# The Breeze launcher owns HOME and sets the provisioning bits on setup finish/skip;
+# upstream TvProvision and the sample leanback launcher are not shipped.
+PRODUCT_PACKAGES += \
+    BreezeLauncher \
+    breeze_privapp_permissions \
+    breeze_default_permissions
+
 # Android TV packages
 PRODUCT_PACKAGES += \
     DocumentsUI \
     LeanbackIME \
-    TvProvision \
-    TvSampleLeanbackLauncher \
     TvSettingsTwoPanel
 
 # Bluetooth: Rendering, Capturing, Audio / Audio+Video / Set-top box

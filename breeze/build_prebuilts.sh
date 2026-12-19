@@ -1,0 +1,18 @@
+#!/bin/bash
+# Builds Breeze Launcher with Gradle and stages its APK as a prebuilt for Soong.
+set -euo pipefail
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+if [ -n "${BREEZE_LAUNCHER_DIR:-}" ]; then
+  LAUNCHER_DIR="$BREEZE_LAUNCHER_DIR"
+elif [ -d "$SCRIPT_DIR/../../../../packages/apps/BreezeLauncher/app" ]; then
+  LAUNCHER_DIR="$(cd "$SCRIPT_DIR/../../../../packages/apps/BreezeLauncher" && pwd)"
+else
+  LAUNCHER_DIR="/mnt/aosp/breeze/breeze-launcher"
+fi
+export ANDROID_HOME="${ANDROID_HOME:-/mnt/aosp/android-sdk}"
+export JAVA_HOME="${JAVA_HOME:-/usr/lib/jvm/java-21-openjdk-amd64}"
+cd "$LAUNCHER_DIR"
+./gradlew "${BREEZE_LAUNCHER_GRADLE_TASK:-assembleDebug}" --no-daemon
+APK_SRC="${BREEZE_LAUNCHER_APK:-$LAUNCHER_DIR/app/build/outputs/apk/debug/app-debug.apk}"
+cp "$APK_SRC" "$SCRIPT_DIR/BreezeLauncher.apk"
+ls -lh "$SCRIPT_DIR/BreezeLauncher.apk"
