@@ -2,6 +2,19 @@
 # Builds Breeze Launcher with Gradle and stages its APK as a prebuilt for Soong.
 set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+AOSP_ROOT="$(cd "$SCRIPT_DIR/../../../.." && pwd)"
+# Link release keys (kept outside git) into the source tree when present.
+KEYS_SRC="${BREEZE_KEYS_DIR:-/mnt/aosp/breeze-keys}"
+if [ -f "$KEYS_SRC/releasekey.x509.pem" ] && [ -d "$AOSP_ROOT/device/brcm/rpi5" ]; then
+  ln -sfn "$KEYS_SRC" "$AOSP_ROOT/breeze-keys"
+  mkdir -p "$AOSP_ROOT/vendor/lineage-priv"
+  ln -sfn "$KEYS_SRC" "$AOSP_ROOT/vendor/lineage-priv/keys"
+fi
+# SetupWraith is replaced by Breeze's launcher setup wizard; drop its inert Lineage ATV overlays.
+ATV_MK="$AOSP_ROOT/device/lineage/atv/lineage_atv.mk"
+if [ -f "$ATV_MK" ] && grep -q "LineageGoogleSetupWraithOverlay" "$ATV_MK"; then
+  sed -i '/^# GMS RROs$/,+3c\# GMS RROs: SetupWraith removed by Breeze OS (SetupWraithPrebuilt not shipped)' "$ATV_MK"
+fi
 if [ -n "${BREEZE_LAUNCHER_DIR:-}" ]; then
   LAUNCHER_DIR="$BREEZE_LAUNCHER_DIR"
 elif [ -d "$SCRIPT_DIR/../../../../packages/apps/BreezeLauncher/app" ]; then
