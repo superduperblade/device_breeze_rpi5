@@ -50,6 +50,15 @@ PRODUCT_PACKAGES += \
     SettingsProviderTvRpiOverlay \
     WifiRpiOverlay
 
+
+# Phase 7: HDMI-CEC / refresh-rate (24p film cadence where supported) / fast-boot defaults
+PRODUCT_PROPERTY_OVERRIDES += \
+    ro.setupwizard.mode=DISABLED \
+    ro.surface_flinger.enable_frame_rate_override=true \
+    ro.surface_flinger.use_content_detection_for_refresh_rate=true \
+    ro.surface_flinger.refresh_rate_switching=true \
+    pm.dexopt.first-boot=verify
+
 # Device identifier. This must come after all inclusions.
 PRODUCT_DEVICE := rpi5
 PRODUCT_NAME := lineage_rpi5_tv
